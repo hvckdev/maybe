@@ -21,6 +21,10 @@ class TransactionsController < ApplicationController
   end
 
   def index
+    @breadcrumbs = [
+      [ t("breadcrumbs.home"), root_path ],
+      [ t("breadcrumbs.transactions"), nil ]
+    ]
     @q = search_params
     # q[budget_id] keeps the rows that budget's drill-down counts, within the
     # accounts the user can see, as budget_id does in the API.
