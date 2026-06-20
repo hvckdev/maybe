@@ -71,6 +71,7 @@ en:
         good: On Track
         warning: Near Limit
         over: Over Budget
+        parent_budget_spent: Parent Budget Spent
     trends:
       title: Trends & Insights
       category_trend:
