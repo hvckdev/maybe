@@ -145,7 +145,8 @@ At the time of writing, `tools/list` includes:
 | `get_holdings` | Query investment holdings |
 | `get_balance_sheet` | Net worth, assets and liabilities with a configurable history period and interval |
 | `get_income_statement` | Income and expenses for a period, with optional monthly series, prior-period comparison and account filtering |
-| `get_budget` | Budget summary for a month, with optional prior months |
+| `get_budget` | Current or historical monthly budget, category status, and budget trend |
+| `analyze_budget` | Deterministic, data-backed budget recommendations; does not modify data |
 | `get_merchants` | Merchants with the ids `update_transaction` accepts and the exact names `get_transactions` filters on |
 | `get_tags` | Tags with pagination |
 | `get_categories` | Categories with hierarchy and pagination |
@@ -160,7 +161,7 @@ At the time of writing, `tools/list` includes:
 | `get_transfer_match_candidates` | A transaction's current transfer (including a pending auto-match) or the transactions it could be matched with, as in the "Match transfer" dialog |
 | `match_transfer` | Match a transaction as a transfer with an existing counterpart, or create the counterpart in a target account (e.g. a manual loan). Supports `dry_run` |
 | `review_transfer` | Confirm or reject a pending auto-matched transfer |
-| `update_budget` | Update budget allocations for a month |
+| `update_budget` | Set approved monthly limits, expected income, and category allocations |
 | `get_rules` / `get_rule_options` | Transaction rules in readable form (ids resolved to names, latest run; paginated, with a text search), and the condition and action types a rule can use |
 | `preview_rule` | Match count and a sample of matching transactions for a saved rule or an unsaved definition, without changing anything |
 | `create_rule` / `update_rule` | Save a rule definition. Rules are always saved inactive, and changing an active rule's conditions or actions deactivates it. AI-backed actions are not available |
@@ -172,6 +173,8 @@ When their AI feature is available, both AI-backed tools run in a worker. If no
 worker polls that queue, or too many calls are already waiting, they answer
 `isError` with a "busy, try again" message; `import_bank_statement` says to call
 again with the same `pdf_import_id` when its extraction is still running.
+
+`update_budget` changes planning data only when an MCP client explicitly calls it with concrete amounts. Agents should call `get_budget` or `analyze_budget`, show the proposed changes to the user, and call `update_budget` only after confirmation.
 
 ### Preview Tools
 
