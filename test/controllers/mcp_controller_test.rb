@@ -514,6 +514,7 @@ class McpControllerTest < ActionDispatch::IntegrationTest
       tool_names = tools.map { |t| t["name"] }
       assert_includes tool_names, "get_transactions"
       assert_includes tool_names, "get_accounts"
+      assert_includes tool_names, "get_categories"
       assert_includes tool_names, "get_holdings"
       assert_includes tool_names, "set_opening_balance"
       assert_includes tool_names, "get_balance_sheet"
@@ -524,7 +525,7 @@ class McpControllerTest < ActionDispatch::IntegrationTest
       assert_includes tool_names, "update_transaction"
       assert_includes tool_names, "split_transaction"
       assert_includes tool_names, "unsplit_transaction"
-      assert_includes tool_names, "update_budget"
+      assert_includes tool_names, "create_transaction"
       assert_includes tool_names, "get_transfer_match_candidates"
       assert_includes tool_names, "match_transfer"
       assert_includes tool_names, "review_transfer"
